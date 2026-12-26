@@ -108,6 +108,24 @@ switch ($action) {
         if ($updated) { saveUsers($users); echo json_encode(['ok' => true]); } else { echo json_encode(['ok' => false, 'error' => 'Пользователь не найден']); }
         break;
 
+    case 'user_role_permissions':
+        // Смена роли + выдача прав по умолчанию для новой роли (исправление бага с диспетчерами/наблюдателями)
+        $data = json_decode(file_get_contents('php://input'), true);
+        $id = $data['id'] ?? '';
+        $role = $data['role'] ?? '';
+        $permissions = $data['permissions'] ?? [];
+        if (!$id || !in_array($role, ['viewer', 'dispatcher', 'admin'])) { echo json_encode(['ok' => false, 'error' => 'Неверные данные']); exit; }
+        if ($id === 'admin') { echo json_encode(['ok' => false, 'error' => 'Нельзя изменить роль администратора']); exit; }
+        $allowedPerms = ['canEdit','canSwitch','canNR','canFaultTP','canGroundTP','canNote','canSubName','canSurge','canWork','canFaultLine','canGroundLine','canView'];
+        $permissions = array_values(array_filter((array)$permissions, function($p) use ($allowedPerms) { return in_array($p, $allowedPerms); }));
+        if (!$permissions) { $permissions = ['canView']; }
+        $users = getUsers();
+        $updated = false;
+        foreach ($users as &$u) { if ($u['id'] === $id) { $u['role'] = $role; $u['permissions'] = $permissions; $updated = true; break; } }
+        if ($updated) { saveUsers($users); echo json_encode(['ok' => true, 'role' => $role, 'permissions' => $permissions]); }
+        else { echo json_encode(['ok' => false, 'error' => 'Пользователь не найден']); }
+        break;
+
     case 'users_delete':
         $data = json_decode(file_get_contents('php://input'), true);
         $id = $data['id'] ?? '';

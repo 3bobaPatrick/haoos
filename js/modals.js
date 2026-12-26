@@ -139,8 +139,24 @@ async function loadUsersList(){
     sel.addEventListener('change', async e => {
       const id = e.target.dataset.id;
       const role = e.target.value;
-      await fetch('api.php?action=users_update', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({id, role}) });
-      toast('Роль обновлена');
+      const user = d.users.find(u => u.id === id);
+      try {
+        // При смене роли выдаём права по умолчанию для новой роли,
+        // иначе у диспетчера/наблюдателя остаются пустые права и ничего не работает
+        const res = await fetch('api.php?action=user_role_permissions', {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({id, role, permissions: getDefaultPermissions(role)})
+        });
+        const dd = await res.json();
+        if(!dd.ok) throw new Error(dd.error || 'ошибка');
+        if(user){
+          user.role = role;
+          user.permissions = getDefaultPermissions(role);
+          localStorage.setItem('gb_user_perms_' + user.username, JSON.stringify(user.permissions));
+          if(user.username === currentUser){ currentRole = role; localStorage.setItem('gb_role', role); clearPermissionCache(); applyRole(); }
+        }
+        toast('Роль и права обновлены');
+      } catch(err){ toast('Не удалось обновить роль: ' + err.message); }
     });
   });
   list.querySelectorAll('.user-del').forEach(btn => {

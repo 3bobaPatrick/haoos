@@ -27,6 +27,25 @@ async function checkAuth(){
       currentRole = savedRole;
       clearPermissionCache();
       applyRole();
+      // 🔴 Синхронизируем права с сервером, чтобы после перезагрузки
+      // диспетчеры и наблюдатели не оставались без прав (устаревший localStorage)
+      (async () => {
+        try {
+          const res = await fetch('api.php?action=users_list');
+          const d = await res.json();
+          if (d.ok) {
+            const u = d.users.find(x => x.username === currentUser);
+            if (u) {
+              currentRole = u.role || savedRole;
+              localStorage.setItem('gb_role', currentRole);
+              const perms = (u.permissions && u.permissions.length) ? u.permissions : getDefaultPermissions(currentRole);
+              localStorage.setItem('gb_user_perms_' + currentUser, JSON.stringify(perms));
+              clearPermissionCache();
+              applyRole();
+            }
+          }
+        } catch(e) {}
+      })();
       return true;
     }
   }

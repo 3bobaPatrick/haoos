@@ -31,13 +31,37 @@ function isViewer(){ return currentRole==='viewer'; }
 
 let cachedPermissions = null;
 let cachedPermissionsUser = null;
-function hasPermission(perm) {
-  if (currentRole === 'admin') return true;
-  if (cachedPermissionsUser !== currentUser) {
-    cachedPermissions = JSON.parse(localStorage.getItem('gb_user_perms_' + currentUser) || '[]');
+
+/* Права по умолчанию для диспетчера и наблюдателя.
+   Используются, если в localStorage/на сервере прав нет (например, после
+   реконструкции кода или смены роли через селектор без входа по паролю). */
+const DEFAULT_ROLE_PERMISSIONS = {
+  dispatcher: ['canSwitch','canNR','canFaultTP','canGroundTP','canNote','canSubName','canSurge','canWork','canFaultLine','canGroundLine','canView'],
+  viewer:     ['canView']
+};
+
+function getDefaultPermissions(role){
+  return DEFAULT_ROLE_PERMISSIONS[role] ? [...DEFAULT_ROLE_PERMISSIONS[role]] : [];
+}
+
+function getCachedPermissions(){
+  if (cachedPermissionsUser !== currentUser || cachedPermissions === null) {
+    let stored = null;
+    try { stored = JSON.parse(localStorage.getItem('gb_user_perms_' + currentUser) || 'null'); } catch(e) { stored = null; }
+    // Если прав нет или они повреждены — восстанавливаем разумные значения по роли
+    if (!Array.isArray(stored) || stored.length === 0) {
+      stored = getDefaultPermissions(currentRole);
+      if (currentUser) localStorage.setItem('gb_user_perms_' + currentUser, JSON.stringify(stored));
+    }
+    cachedPermissions = stored;
     cachedPermissionsUser = currentUser;
   }
-  return cachedPermissions.includes(perm);
+  return cachedPermissions;
+}
+
+function hasPermission(perm) {
+  if (currentRole === 'admin') return true;
+  return getCachedPermissions().includes(perm);
 }
 function clearPermissionCache() { cachedPermissions = null; cachedPermissionsUser = null; }
 
