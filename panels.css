@@ -1,0 +1,659 @@
+/* =========================================================
+ПЛАВАЮЩИЕ ПАНЕЛИ - ОБЩИЕ СТИЛИ
+========================================================= */
+
+/* ===== Ярлычки для открытия панелей ===== */
+.panel-float-toggle {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  z-index: 30;
+  transition: all .2s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,.3);
+  color: var(--text);
+}
+
+.panel-float-toggle:hover {
+  background: var(--panel-2);
+  transform: scale(1.08);
+  box-shadow: 0 4px 12px rgba(0,0,0,.4);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.panel-float-toggle:active {
+  transform: scale(0.98);
+}
+
+/* Ярлычок слева (для меню элементов) */
+.panel-float-toggle.left {
+  top: 16px;
+  left: 16px;
+}
+
+/* Ярлычок справа (для инфопанели) */
+.panel-float-toggle.right {
+  top: 16px;
+  right: 16px;
+}
+
+/* =========================================================
+МОДАЛЬНОЕ МЕНЮ ЭЛЕМЕНТОВ (СЛЕВА)
+========================================================= */
+
+.floating-panel.left {
+  position: absolute;
+  top: 230px;
+  left: 16px;
+  width: 280px;
+  max-height: calc(100vh - 250px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.4);
+  z-index: 25;
+  transform: translateX(-120%);
+  transition: transform .3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.floating-panel.left.open {
+  transform: translateX(0);
+}
+
+.floating-panel.left .panel-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.floating-panel.left.open {
+  transform: translateX(0);
+}
+
+/* Скролл внутри меню */
+.floating-panel.left .panel-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.floating-panel.left.open {
+  transform: translateX(0);
+}
+
+/* Палитра в модальном меню */
+.floating-panel.left .palette {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.floating-panel.left .palette .pal-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 10px;
+  cursor: grab;
+  font-size: 13px;
+  transition: .15s;
+  user-select: none;
+}
+
+.floating-panel.left .palette .pal-item:hover {
+  border-color: var(--accent);
+  background: #203040;
+}
+
+body.light-theme .floating-panel.left .palette .pal-item:hover {
+  background: #e5e7eb;
+}
+
+.floating-panel.left .palette .pal-item.disabled {
+  opacity: .4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.floating-panel.left .palette .pal-item .ico {
+  font-size: 18px;
+  width: 22px;
+  text-align: center;
+}
+
+/* =========================================================
+ВСПЛЫВАЮЩИЙ ИНСПЕКТОР (СНИЗУ СЛЕВА)
+========================================================= */
+
+/* ===== Всплывающий инспектор (снизу слева) — ПРОСТОЙ ВАРИАНТ ===== */
+.floating-panel.bottom {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  width: 420px;
+  max-width: calc(100vw - 300px);
+  max-height: calc(100vh - 100px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 -4px 20px rgba(0,0,0,.4);
+  z-index: 25;
+  display: none;  /* 🔴 ПОЛНОСТЬЮ СКРЫТА */
+  flex-direction: column;
+}
+
+.floating-panel.bottom.open {
+  display: flex;  /* 🔴 ПОКАЗЫВАЕТСЯ ТОЛЬКО С КЛАССОМ .open */
+}
+
+/* Убираем скроллбары в инспекторе */
+.floating-panel.bottom .panel-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+  .floating-panel.bottom {
+    width: calc(100vw - 300px);
+  }
+}
+
+@media (max-width: 768px) {
+  .floating-panel.bottom {
+    width: calc(100vw - 32px);
+    left: 16px;
+  }
+}
+
+/* =========================================================
+ЗАГОЛОВОК ПАНЕЛИ
+========================================================= */
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+  background: var(--panel-2);
+  border-radius: 12px 12px 0 0;
+}
+
+.panel-header h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.panel-close {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all .15s;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.panel-close:hover {
+  background: var(--panel);
+  color: var(--danger);
+}
+
+.panel-close:active {
+  transform: scale(0.95);
+}
+
+/* =========================================================
+СОДЕРЖИМОЕ ПАНЕЛИ
+========================================================= */
+
+.panel-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+/* Стили для скроллбара в панели */
+.panel-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.panel-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.panel-content::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 3px;
+}
+
+.panel-content::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* =========================================================
+ПОЛЯ ИНСПЕКТОРА (ВНУТРИ ПАНЕЛИ)
+========================================================= */
+
+/* Заголовок секции в инспекторе */
+.floating-panel.bottom .panel-content h3 {
+  font-size: 12px;
+  color: var(--accent);
+  margin: 10px 0 6px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
+/* Поля формы */
+.floating-panel.bottom .field {
+  margin-bottom: 10px;
+}
+
+.floating-panel.bottom .field label {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.floating-panel.bottom .field input,
+.floating-panel.bottom .field select,
+.floating-panel.bottom .field textarea {
+  width: 100%;
+  background: #0e1720;
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 7px 8px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  outline: none;
+  font-family: inherit;
+}
+
+body.light-theme .floating-panel.bottom .field input,
+body.light-theme .floating-panel.bottom .field select,
+body.light-theme .floating-panel.bottom .field textarea {
+  background: #f9fafb;
+}
+
+.floating-panel.bottom .field input:focus,
+.floating-panel.bottom .field select:focus,
+.floating-panel.bottom .field textarea:focus {
+  border-color: var(--accent);
+}
+
+/* Чекбоксы */
+.floating-panel.bottom .field.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: #0e1720;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-size: 12.5px;
+  color: var(--text);
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+body.light-theme .floating-panel.bottom .field.checkbox {
+  background: #f9fafb;
+}
+
+.floating-panel.bottom .field.checkbox input {
+  width: auto;
+  margin: 0;
+  cursor: pointer;
+}
+
+.floating-panel.bottom .field.checkbox:hover {
+  border-color: var(--accent);
+}
+
+/* Цветовая строка */
+.floating-panel.bottom .field .color-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.floating-panel.bottom .field .color-row input[type=color] {
+  width: 50px;
+  height: 36px;
+  padding: 2px;
+  cursor: pointer;
+}
+
+.floating-panel.bottom .field .color-row .btn {
+  flex: 1;
+}
+
+/* Список соединений */
+.floating-panel.bottom .conn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+.floating-panel.bottom .conn-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #0e1720;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-size: 11.5px;
+}
+
+body.light-theme .floating-panel.bottom .conn-item {
+  background: #f9fafb;
+}
+
+.floating-panel.bottom .conn-text {
+  flex: 1;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.floating-panel.bottom .conn-del {
+  padding: 2px 6px !important;
+  font-size: 11px !important;
+  line-height: 1 !important;
+}
+
+/* Список рубильников */
+.floating-panel.bottom .switches-list,
+.floating-panel.bottom .works-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.floating-panel.bottom .switch-item,
+.floating-panel.bottom .work-item {
+  background: #0e1720;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px;
+}
+
+body.light-theme .floating-panel.bottom .switch-item,
+body.light-theme .floating-panel.bottom .work-item {
+  background: #f9fafb;
+}
+
+.floating-panel.bottom .work-item {
+  border-color: #92400e;
+}
+
+.floating-panel.bottom .switch-item .sw-head,
+.floating-panel.bottom .work-item .work-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.floating-panel.bottom .switch-item .sw-head .sw-num {
+  color: var(--warn);
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.floating-panel.bottom .switch-item .sw-head .sw-del,
+.floating-panel.bottom .work-item .work-head .work-del {
+  margin-left: auto;
+  padding: 2px 6px !important;
+  font-size: 11px !important;
+}
+
+.floating-panel.bottom .work-item .work-head .work-num {
+  color: #fbbf24;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.floating-panel.bottom .switch-item .sw-row,
+.floating-panel.bottom .work-item .work-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  margin-bottom: 4px;
+}
+
+.floating-panel.bottom .switch-item .sw-row label,
+.floating-panel.bottom .work-item .work-row label {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.floating-panel.bottom .switch-item .sw-row input[type=range],
+.floating-panel.bottom .work-item .work-row input[type=range] {
+  flex: 1;
+}
+
+.floating-panel.bottom .switch-item .sw-row .sw-val,
+.floating-panel.bottom .work-item .work-row .work-val {
+  min-width: 30px;
+  text-align: right;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.floating-panel.bottom .switch-item .sw-row input[type=text],
+.floating-panel.bottom .work-item .work-row input[type=text],
+.floating-panel.bottom .work-item .work-row input[type=datetime-local] {
+  flex: 1;
+  padding: 4px 6px;
+  font-size: 11px;
+}
+
+.floating-panel.bottom .switch-item .sw-row select,
+.floating-panel.bottom .work-item .work-row select {
+  padding: 4px 6px;
+  font-size: 11px;
+}
+
+/* Цветовая палитра рубильника */
+.floating-panel.bottom .switch-item .sw-color-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.floating-panel.bottom .switch-item .sw-color-row label {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.floating-panel.bottom .switch-item .sw-color-row input[type=color] {
+  width: 40px;
+  height: 28px;
+  padding: 1px;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+}
+
+.floating-panel.bottom .switch-item .sw-color-row .btn {
+  padding: 3px 8px !important;
+  font-size: 10px !important;
+}
+
+.floating-panel.bottom .switch-item .sw-color-preview {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  flex-shrink: 0;
+}
+
+/* Групповое выделение */
+.floating-panel.bottom .multi-info {
+  background: #0e1720;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+
+body.light-theme .floating-panel.bottom .multi-info {
+  background: #f9fafb;
+}
+
+.floating-panel.bottom .multi-info .mi-title {
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.floating-panel.bottom .multi-info .mi-list {
+  color: var(--muted);
+  font-size: 11px;
+  max-height: 100px;
+  overflow-y: auto;
+}
+
+/* Кнопки в инспекторе */
+.floating-panel.bottom .btn {
+  margin-top: 4px;
+}
+
+.floating-panel.bottom .btn.danger {
+  margin-top: 8px;
+}
+
+/* =========================================================
+ОПЕРАЦИОННЫЕ КНОПКИ В ИНСПЕКТОРЕ
+========================================================= */
+
+.floating-panel.bottom #l-add-switch,
+.floating-panel.bottom #l-add-work {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: .15s;
+  font-size: 13px;
+}
+
+.floating-panel.bottom #l-add-switch:hover,
+.floating-panel.bottom #l-add-work:hover {
+  border-color: var(--accent);
+  background: var(--panel);
+}
+
+.floating-panel.bottom #l-add-work {
+  background: #7c2d12;
+  color: #fbbf24;
+  border-color: #92400e;
+}
+
+.floating-panel.bottom #l-add-work:hover {
+  background: #9a3412;
+}
+
+/* =========================================================
+АДАПТИВНОСТЬ
+========================================================= */
+
+@media (max-width: 1024px) {
+  .floating-panel.left {
+    width: 260px;
+  }
+  
+  .floating-panel.bottom {
+    width: calc(100vw - 300px);
+  }
+}
+
+@media (max-width: 768px) {
+  .floating-panel.left {
+    width: 100vw;
+  }
+  
+  .floating-panel.bottom {
+    width: calc(100vw - 32px);
+    left: 16px;
+    bottom: 16px;
+  }
+  
+  .panel-float-toggle {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+}
+
+/* =========================================================
+ПЕРЕХОДЫ И АНИМАЦИИ
+========================================================= */
+
+/* Плавное появление */
+.floating-panel {
+  will-change: transform;
+}
+
+/* Убираем outline при фокусе */
+.panel-close:focus,
+.panel-float-toggle:focus {
+  outline: none;
+}
+
+/* Эффект нажатия */
+.panel-close:active {
+  transform: scale(0.95);
+}
+
+.panel-float-toggle:active {
+  transform: scale(0.95);
+}
